@@ -2,11 +2,13 @@
 # every line of a project file is "id grade", a file has between 70% and 100% of the students (70 to 100 for 100 students),
 # in a different random order in every file, grades are integers from 1 to 10
 # usage: python3 gen_data.py <out_dir> <number of students>
+import os
 import random
 import sys
 
 out_dir = sys.argv[1]
 students = int(sys.argv[2])
+os.makedirs(out_dir, exist_ok=True)
 rnd = random.Random(students)
 
 ids = rnd.sample(range(1000, 100000), students)
